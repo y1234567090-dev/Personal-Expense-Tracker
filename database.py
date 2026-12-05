@@ -1,19 +1,27 @@
-
+import os
 import sqlite3
 
-# Connect to database
+
+def get_database_path():
+    # Set DB_PATH in Azure to a persistent storage location.
+    # Locally, use database.db beside this Python file.
+    return os.environ.get(
+        "DB_PATH",
+        os.path.join(os.path.dirname(os.path.abspath(__file__)), "database.db"),
+    )
+
+
 def connect_db():
-    conn = sqlite3.connect("database.db")
-    return conn
+    db_path = get_database_path()
+    parent = os.path.dirname(os.path.abspath(db_path))
+    os.makedirs(parent, exist_ok=True)
+    return sqlite3.connect(db_path)
 
 
-# Create database tables
 def create_tables():
-
     conn = connect_db()
     cursor = conn.cursor()
 
-    # Transactions table
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS transactions (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -25,7 +33,6 @@ def create_tables():
         )
     """)
 
-    # Budget table
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS budget (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -38,7 +45,6 @@ def create_tables():
     conn.close()
 
 
-# Test database
 if __name__ == "__main__":
     create_tables()
     print("Database created successfully!")
