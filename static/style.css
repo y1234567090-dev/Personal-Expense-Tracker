@@ -1,0 +1,41 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #f3f6fb; color: #1d2939; font-family: Arial, sans-serif; }
+.container { width: min(1120px, 92%); margin: 0 auto; }
+.hero { background: linear-gradient(120deg, #172554, #2563eb); color: white; padding: 38px 0 46px; }
+.eyebrow { letter-spacing: 2px; font-size: 11px; opacity: .8; font-weight: bold; }
+h1 { margin: 8px 0; font-size: clamp(27px, 4vw, 38px); }
+.hero p:last-child { margin: 0; color: #dbeafe; }
+main { padding-top: 24px; }
+.panel { background: white; border: 1px solid #e5eaf2; border-radius: 14px; padding: 22px; margin-bottom: 20px; box-shadow: 0 5px 18px rgba(16,24,40,.04); }
+h2 { margin: 0 0 7px; font-size: 19px; }
+.section-heading { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 18px; }
+.section-heading p, .muted { color: #667085; margin: 4px 0 0; font-size: 13px; }
+.month-form { display: flex; align-items: center; gap: 8px; }
+label { display: flex; flex-direction: column; gap: 7px; font-size: 13px; font-weight: 600; color: #344054; }
+input, select { width: 100%; padding: 11px 12px; border: 1px solid #d0d5dd; border-radius: 8px; background: white; color: #101828; font: inherit; }
+button { border: 0; border-radius: 8px; padding: 11px 16px; background: #2563eb; color: white; font-weight: 700; cursor: pointer; }
+button:hover { background: #1d4ed8; }
+.cards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.stat { padding: 16px; border-radius: 10px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.stat span { font-size: 12px; color: #475467; }
+.stat strong { font-size: 19px; overflow-wrap: anywhere; }
+.income { background: #ecfdf3; } .expense { background: #fff1f3; }
+.savings { background: #eff8ff; } .budget { background: #f4f3ff; } .remaining { background: #fffaeb; }
+.two-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px; }
+.full { grid-column: 1 / -1; }
+.count { color: #667085; font-size: 13px; }
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; min-width: 650px; text-align: left; }
+th, td { padding: 13px 12px; border-bottom: 1px solid #eaecf0; font-size: 13px; }
+th { color: #667085; background: #f9fafb; }
+.tag { padding: 4px 8px; border-radius: 20px; font-size: 11px; font-weight: bold; }
+.tag.income { background: #dcfae6; color: #067647; }
+.tag.expense { background: #fee4e2; color: #b42318; }
+.empty { text-align: center; color: #667085; padding: 28px; }
+.notice { padding: 12px 15px; border-radius: 9px; margin-bottom: 14px; font-size: 14px; }
+.notice.success { background: #ecfdf3; color: #067647; }
+.notice.error { background: #fef3f2; color: #b42318; }
+footer { text-align: center; color: #98a2b3; padding: 12px 0 30px; font-size: 12px; }
+@media (max-width: 850px) { .cards { grid-template-columns: repeat(2, 1fr); } .two-columns { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .section-heading { align-items: flex-start; flex-direction: column; } .month-form { width: 100%; } .cards { grid-template-columns: 1fr 1fr; } .form-grid { grid-template-columns: 1fr; } .full { grid-column: auto; } }
